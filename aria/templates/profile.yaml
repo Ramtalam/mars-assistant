@@ -1,0 +1,47 @@
+# Your details for job applications. Aria fills forms ONLY from what's here
+# (or what you tell it when it asks). Keep it accurate.
+
+name: ""
+preferred_name: ""
+email: ""
+phone: ""
+location: "Sydney, NSW"
+linkedin: ""
+github: ""
+portfolio: ""
+
+work_rights: ""          # e.g. "Australian citizen" / "Student visa (subclass 500), 48 hrs/fortnight"
+availability: ""         # e.g. "Part-time during semester, full-time from Nov"
+notice_period: ""
+salary_expectation: ""   # leave blank to have Aria ask you each time
+
+education:
+  - institution: The University of Sydney
+    degree: ""
+    major: ""
+    expected_graduation: ""
+    wam: ""
+
+resume_path: ~/Documents/Resume.pdf
+cover_letter_notes: |
+  Short notes Aria can use when writing a cover letter: what you're good at,
+  projects you're proud of, the kind of role you want.
+
+skills: []
+
+experience:
+  - title: ""
+    company: ""
+    dates: ""
+    highlights: []
+
+# Standard answers for common application questions
+standard_answers:
+  "Why do you want to work here?": ""
+  "Do you require sponsorship?": ""
+  "How did you hear about us?": ""
+
+job_search:
+  keywords: ["graduate software engineer", "data analyst intern"]
+  locations: ["Sydney NSW"]
+  sites: ["seek.com.au", "linkedin.com/jobs", "gradconnection.com"]

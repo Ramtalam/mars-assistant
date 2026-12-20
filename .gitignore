@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.DS_Store
+# personal data stays on your Mac (it lives in ~/.aria, never in this folder)
+*.db
+/memory.md
+/profile.yaml
+/gmail_client.json

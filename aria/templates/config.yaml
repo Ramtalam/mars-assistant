@@ -1,0 +1,93 @@
+# Aria settings — edit freely, then restart Aria.
+
+assistant_name: Mars          # what it's called (the wake word is set under voice:)
+your_name: ""            # e.g. "Sam"
+
+brain:
+  # auto   = local model for chat & documents, Claude for Chrome tasks (recommended)
+  # claude = Claude for everything (smartest)
+  # local  = Ollama for everything (most private; weaker at websites)
+  mode: auto
+  claude_model: claude-sonnet-5-5
+  local_model: qwen2.5:7b          # use qwen2.5:3b on an 8GB Mac
+  embed_model: nomic-embed-text    # document search always runs locally
+  ollama_host: http://localhost:11434
+  local_vision_model: ""           # e.g. qwen2.5vl:7b — screen help stays on your Mac in local mode
+
+security:
+  require_unlock: true
+  use_touch_id: true
+  lock_after_minutes: 15           # re-lock after this long idle (0 = never)
+
+documents:
+  folders:
+    - ~/Documents
+    - ~/Desktop
+    # - ~/Downloads
+    # - ~/Library/CloudStorage/OneDrive-TheUniversityofSydney(Students)
+  extensions: [.pdf, .docx, .pptx, .txt, .md, .csv]
+  max_file_mb: 25
+
+notes_folder: ~/Documents/Mars Notes
+
+browser:
+  chrome_profile_dir: ~/.aria/chrome-profile   # Aria's own Chrome profile; log in once
+  downloads_folder: ~/Downloads/Mars
+  headless: false
+  max_steps: 60
+  never_submit_on:
+    - canvas.sydney.edu.au
+
+canvas:
+  base_url: https://canvas.sydney.edu.au
+
+email:
+  default_account: mail          # new emails go from: mail (Mail app, e.g. USyd) or gmail
+  mail_app:
+    enabled: true
+    accounts: []                 # [] = all accounts in Mail; or e.g. ["Exchange", "USyd"]
+  gmail:
+    enabled: true                # connect with: aria connect-gmail <client-file.json>
+
+routines:                         # Mars runs these by itself while it's open (read-only: no sending)
+  - name: Morning briefing
+    time: "08:30"
+    days: [mon, tue, wed, thu, fri]
+    prompt: >-
+      Morning briefing: what's due on Canvas in the next 7 days, a one-line summary of my unread
+      emails, and any new staff answers on Ed. Keep it short and friendly.
+    speak: true
+  # - name: Sunday plan
+  #   time: "18:00"
+  #   days: [sun]
+  #   prompt: Plan my study week around my Canvas deadlines and save it as a note.
+
+mcp_servers: []                   # plugins (Model Context Protocol servers) — only ones you add here run
+  # Example: screenpipe gives Mars a private, local memory of your screen (install screenpipe first)
+  # - name: screenpipe
+  #   command: npx
+  #   args: ["-y", "screenpipe-mcp"]
+  #   auto_approve: []            # tool names allowed without asking (read-only tools never ask)
+
+ed:
+  region: au                      # USyd uses edstem.org/au
+
+gestures:                         # hand control through your webcam (type /hands to toggle)
+  enabled_on_start: false
+  camera_index: 0
+  mouse: true                     # ✌️ switches to mouse mode
+  swipes: true
+  mouse_smoothing: 0.35           # lower = smoother but slower cursor
+
+voice:
+  always_listening: true          # hands-free: just say "Mars, …"
+  wake_word: mars
+  wake_variants: [marz, maars, marss]   # how speech recognition sometimes hears it
+  follow_up_seconds: 8            # after a reply, ask a follow-up without the wake word
+  start_in_voice_mode: false      # (push-to-talk mode, used when always_listening is false)
+  stt_engine: whisper             # or parakeet — much faster on Apple Silicon (pip install parakeet-mlx)
+  tts_engine: say                 # or kokoro — natural local voice (pip install kokoro-mlx)
+  kokoro_voice: bf_emma
+  whisper_model: base.en          # small.en = more accurate, slower
+  tts_voice: Karen                # run `say -v '?'` to list voices
+  tts_rate: 190
